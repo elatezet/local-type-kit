@@ -71,6 +71,23 @@ await applyMarkedStyles(true); // text layers marked with setSharedPluginData("l
 
 The menu command "Replace marked fonts" swaps fonts across the file without the window, by a mapping a script stores on the document with `figma.root.setSharedPluginData("localtype", "replace", JSON.stringify([{ from: { family, style }, to: { family, style } }]))`; the result is written back as `replaceResult`. The menu command "Apply marked styles" runs the last call without the window. It lets a script that cannot load local fonts mark text layers, for example labels inside library instances whose font family is bound to a variable, and leaves the font work to the machine that has the fonts. Bound font variables on a marked layer are released before the style is set. A text style can also carry properties as JSON in setSharedPluginData("localtype", "props", ...); the command sets textCase, letterSpacing, textDecoration and paragraphSpacing on that style first.
 
+### Listening: local fonts without a click
+
+The menu command "Start listening" keeps the plugin running without a window. Start it once per working day in the Figma desktop app, the computer that has your fonts. A script run through Figma's MCP server stores a job on the document, the plugin picks it up, runs it with the installed fonts and writes the result back:
+
+```js
+// in use_figma, which runs on Figma's servers
+figma.root.setSharedPluginData("localtype", "job", JSON.stringify({
+  id: "job-1", // change it for every job
+  type: "replaceApply", // scan, replacePreview, replaceApply, markedPreview, markedApply, assignApply, styles, variables, context, code
+  args: { mapping: [{ from: { family: "Inter", style: "Regular" }, to: { family: "Brand Sans", style: "Regular" } }], scope: "document" },
+}));
+// a moment later, in a second call
+JSON.parse(figma.root.getSharedPluginData("localtype", "jobResult")); // { id, result } or { id, error }
+```
+
+No network access and no extra software are needed, so it works in the Community version. The plugin checks the document every two seconds and on document changes. Type `code` runs an async function body with `figma`, given as `code`; whether the plugin sandbox allows that is not verified. It works on the file it was started in and runs until you stop it. Tested in the desktop app: a `replaceApply` job swapped Inter to ES Rebond Grotesque in one run, and a `code` job listed the local fonts. The plugin writes the time to `listening` every 15 seconds, so a script can check that it still runs. A script sees the result only in a later `use_figma` call, not in the one that stored the job, because Figma freezes the document state while a call runs.
+
 Outside the plugin there is no undo step per run, and the saved configuration is not available.
 
 ## Contributing

@@ -296,6 +296,39 @@ if (typeof figma !== "undefined" && !globalThis.LOCAL_TYPE_KIT_NO_UI && figma.co
     (r) => { figma.root.setSharedPluginData("localtype", "replaceResult", JSON.stringify(r)); figma.closePlugin(`Local Type: ${r.styles} styles and ${r.nodes} layers changed` + (r.skipped.length ? `, ${r.skipped.length} skipped` : "") + "."); },
     (e) => figma.closePlugin(`Local Type: ${e.message}`)
   );
+} else if (typeof figma !== "undefined" && !globalThis.LOCAL_TYPE_KIT_NO_UI && figma.command === "listen") {
+  // Menu command "Start listening": stays running without a window and picks up jobs a script stored on the document,
+  // figma.root.setSharedPluginData("localtype", "job", JSON.stringify({ id, type, args })). The result is written back as
+  // "jobResult", JSON.stringify({ id, result }) or ({ id, error }). The script runs on Figma's servers, this plugin runs
+  // on the computer that has the fonts, and the document carries the messages between them. No network access needed.
+  figma.showUI("<p></p>", { visible: false });
+  const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
+  let busy = false, last = "";
+  const run = async (job) => {
+    if (job.type === "code") return { value: await new AsyncFunction("figma", job.code)(figma) };
+    if (!handlers[job.type]) throw new Error("Unknown job type: " + job.type);
+    return await handlers[job.type](job.args || {});
+  };
+  const beat = () => figma.root.setSharedPluginData("localtype", "listening", String(Date.now()));
+  const check = async () => {
+    if (busy) return;
+    let job;
+    try { const raw = figma.root.getSharedPluginData("localtype", "job"); job = raw ? JSON.parse(raw) : null; } catch (e) { return; }
+    if (!job || !job.id || job.id === last) return;
+    busy = true; last = job.id;
+    let out;
+    try { out = { id: job.id, result: await run(job) }; } catch (e) { out = { id: job.id, error: String((e && e.message) || e) }; }
+    figma.root.setSharedPluginData("localtype", "jobResult", JSON.stringify(out));
+    busy = false;
+  };
+  figma.loadAllPagesAsync().then(() => {
+    figma.on("documentchange", check);
+    setInterval(check, 2000); // the event is fast, the timer is the safety net
+    setInterval(beat, 15000); // lets a script see that the plugin is still listening
+    beat();
+    check();
+  });
+  figma.notify("Local Type is listening for jobs. Stop it with Plugins → Manage plugins → Local Type Kit, or close the file.");
 } else if (typeof figma !== "undefined" && !globalThis.LOCAL_TYPE_KIT_NO_UI && figma.command === "apply-marked") {
   // Menu command without the window: assigns the styles named on marked text layers across the file.
   applyMarkedStyles(true, "document").then(
