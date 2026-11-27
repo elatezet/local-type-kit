@@ -12,5 +12,6 @@
     { "name": "Replace marked fonts", "command": "replace-marked" },
     { "name": "Start listening", "command": "listen" }
   ],
+  "relaunchButtons": [{ "name": "Start listening", "command": "listen" }],
   "networkAccess": { "allowedDomains": ["none"] }
 }

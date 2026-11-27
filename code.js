@@ -301,6 +301,7 @@ if (typeof figma !== "undefined" && !globalThis.LOCAL_TYPE_KIT_NO_UI && figma.co
   // figma.root.setSharedPluginData("localtype", "job", JSON.stringify({ id, type, args })). The result is written back as
   // "jobResult", JSON.stringify({ id, result }) or ({ id, error }). The script runs on Figma's servers, this plugin runs
   // on the computer that has the fonts, and the document carries the messages between them. No network access needed.
+  try { figma.root.setRelaunchData({ listen: "For your assistant via MCP" }); } catch (e) { /* relaunch buttons are optional */ }
   figma.showUI("<p></p>", { visible: false });
   const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
   let busy = false, last = "";
@@ -328,7 +329,7 @@ if (typeof figma !== "undefined" && !globalThis.LOCAL_TYPE_KIT_NO_UI && figma.co
     beat();
     check();
   });
-  figma.notify("Local Type is listening for jobs. Stop it with Plugins → Manage plugins → Local Type Kit, or close the file.");
+  figma.notify("Local Type is listening. Your assistant can now set text in your installed fonts through Figma's MCP server. Stop it under Plugins → Manage plugins → Local Type Kit, or close the file.", { timeout: 8000 });
 } else if (typeof figma !== "undefined" && !globalThis.LOCAL_TYPE_KIT_NO_UI && figma.command === "apply-marked") {
   // Menu command without the window: assigns the styles named on marked text layers across the file.
   applyMarkedStyles(true, "document").then(
@@ -336,6 +337,7 @@ if (typeof figma !== "undefined" && !globalThis.LOCAL_TYPE_KIT_NO_UI && figma.co
     (e) => figma.closePlugin(`Local Type: ${e.message}`)
   );
 } else if (typeof figma !== "undefined" && !globalThis.LOCAL_TYPE_KIT_NO_UI) {
+  try { figma.root.setRelaunchData({ listen: "For your assistant via MCP" }); } catch (e) { /* relaunch buttons are optional */ }
   figma.showUI(__html__, { width: 440, height: 680, themeColors: true });
   const post = (type, result) => figma.ui.postMessage({ type, ok: true, result });
   figma.ui.onmessage = async (msg) => {
