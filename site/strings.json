@@ -193,8 +193,8 @@
     "de": "MCP Ready"
   },
   "ai_p": {
-    "en": "An assistant that works through Figma's MCP server runs on Figma's servers, and fonts that live only on your computer are not there. Local Type Kit closes that gap. Run Plugins → Local Type Kit → Start listening once in the desktop app, and your assistant can set, swap and style text in those fonts without another click.",
-    "de": "Ein Assistent, der über Figmas MCP-Server arbeitet, läuft auf Figmas Servern, und Schriften, die nur auf deinem Rechner liegen, gibt es dort nicht. Local Type Kit schließt diese Lücke. Starte in der Desktop-App einmal Plugins → Local Type Kit → Start listening, dann kann dein Assistent Text in diesen Schriften setzen, tauschen und stylen, ohne dass du weiter klickst."
+    "en": "Ask an assistant to set a headline in a font you own, and you get a stand-in font or an error. The assistant works on Figma's servers through the MCP server, and fonts that live only on your computer are not there. Local Type Kit closes that gap. Run Plugins → Local Type Kit → Start listening once in the desktop app, and your assistant can set, swap and style text in those fonts without another click.",
+    "de": "Du bittest den Assistenten, eine Überschrift in deiner eigenen Schrift zu setzen, und bekommst eine Ersatzschrift oder eine Fehlermeldung. Der Assistent arbeitet über den MCP-Server auf Figmas Servern, und Schriften, die nur auf deinem Rechner liegen, gibt es dort nicht. Local Type Kit schließt diese Lücke. Starte in der Desktop-App einmal Plugins → Local Type Kit → Start listening, dann kann dein Assistent Text in diesen Schriften setzen, tauschen und stylen, ohne dass du weiter klickst."
   },
   "ai_p2": {
     "en": "The assistant leaves a job on the document, the plugin does it with your installed fonts and writes the result back. The font has to be active on your computer first, for example in your font manager. The menu commands Apply marked styles and Replace marked fonts stay as a fallback, and each needs one click.",
