@@ -25,12 +25,12 @@
     "de": "21.9vw"
   },
   "title": {
-    "en": "Local Type Kit – Figma plugin for locally installed fonts",
-    "de": "Local Type Kit – Figma-Plugin für lokal installierte Schriften"
+    "en": "Local Type Kit – local fonts in Figma, also with MCP",
+    "de": "Local Type Kit – lokale Schriften in Figma, auch mit MCP"
   },
   "description": {
-    "en": "Check, replace and style locally installed fonts across a whole Figma file. No network, no upload. Free and open source.",
-    "de": "Lokal installierte Schriften in einer ganzen Figma-Datei prüfen, tauschen und als Stile anlegen. Ohne Netz, ohne Upload. Kostenlos und quelloffen."
+    "en": "Let your assistant use fonts installed on your computer through Figma's MCP server, and check, replace and style them across a whole file. Free and open source.",
+    "de": "Lass deinen Assistenten über Figmas MCP-Server mit Schriften arbeiten, die auf deinem Rechner liegen, und prüfe, tausche und style sie in einer ganzen Datei. Kostenlos und quelloffen."
   },
   "nav_how": {
     "en": "Try it",
@@ -45,12 +45,12 @@
     "de": "Fragen"
   },
   "hero_h1": {
-    "en": "Your typeface<br>stays on your machine",
-    "de": "Deine Hausschrift<br>bleibt auf dem Rechner"
+    "en": "Your local fonts,<br>in your MCP workflow",
+    "de": "Deine lokalen Schriften<br>im MCP-Workflow"
   },
   "hero_lede": {
-    "en": "With Local Type Kit you can check, swap and turn missing or wrong fonts in a Figma file into styles – with the fonts on your computer.",
-    "de": "Mit Local Type Kit kannst du einfach fehlende oder falsche Schriften in einer Figma File prüfen, tauschen und als Stile anlegen – mit den Schriften auf deinem Rechner."
+    "en": "Your assistant sets text in the fonts on your computer, straight through Figma's MCP server. Local Type Kit also checks, swaps and styles fonts across a whole file. Nothing leaves your machine.",
+    "de": "Dein Assistent setzt Text in den Schriften auf deinem Rechner, direkt über Figmas MCP-Server. Dazu prüft, tauscht und stylt Local Type Kit Schriften in der ganzen Datei. Nichts verlässt deinen Rechner."
   },
   "hero_shot_alt": {
     "en": "The Local Type Kit plugin window, working on a sample file. You can use it right here.",
