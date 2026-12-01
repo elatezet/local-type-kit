@@ -10,7 +10,8 @@
     { "name": "Open Local Type Kit", "command": "open" },
     { "name": "Apply marked styles", "command": "apply-marked" },
     { "name": "Replace marked fonts", "command": "replace-marked" },
-    { "name": "Start listening", "command": "listen" }
+    { "name": "Start listening", "command": "listen" },
+    { "name": "Stop listening", "command": "stop-listening" }
   ],
   "relaunchButtons": [{ "name": "Start listening", "command": "listen" }],
   "networkAccess": { "allowedDomains": ["none"] }

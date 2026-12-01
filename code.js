@@ -296,6 +296,10 @@ if (typeof figma !== "undefined" && !globalThis.LOCAL_TYPE_KIT_NO_UI && figma.co
     (r) => { figma.root.setSharedPluginData("localtype", "replaceResult", JSON.stringify(r)); figma.closePlugin(`Local Type: ${r.styles} styles and ${r.nodes} layers changed` + (r.skipped.length ? `, ${r.skipped.length} skipped` : "") + "."); },
     (e) => figma.closePlugin(`Local Type: ${e.message}`)
   );
+} else if (typeof figma !== "undefined" && !globalThis.LOCAL_TYPE_KIT_NO_UI && figma.command === "stop-listening") {
+  // Menu command "Stop listening": starting any command ends the run that is still listening, so closing right away is enough.
+  figma.root.setSharedPluginData("localtype", "listening", "0");
+  figma.closePlugin("Stopped. Your assistant cannot use your installed fonts now.");
 } else if (typeof figma !== "undefined" && !globalThis.LOCAL_TYPE_KIT_NO_UI && figma.command === "listen") {
   // Menu command "Start listening": stays running without a window and picks up jobs a script stored on the document,
   // figma.root.setSharedPluginData("localtype", "job", JSON.stringify({ id, type, args })). The result is written back as
@@ -329,7 +333,7 @@ if (typeof figma !== "undefined" && !globalThis.LOCAL_TYPE_KIT_NO_UI && figma.co
     beat();
     check();
   });
-  figma.notify("Local Type is listening. Your assistant can now set text in your installed fonts through Figma's MCP server. Stop it under Plugins → Manage plugins → Local Type Kit, or close the file.", { timeout: 8000 });
+  figma.notify("Listening. Your assistant can use your installed fonts now. To end it, choose Stop listening in the plugin menu.", { timeout: 8000 });
 } else if (typeof figma !== "undefined" && !globalThis.LOCAL_TYPE_KIT_NO_UI && figma.command === "apply-marked") {
   // Menu command without the window: assigns the styles named on marked text layers across the file.
   applyMarkedStyles(true, "document").then(

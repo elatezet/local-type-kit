@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <title>Local Type Kit – Community images</title>
-<!-- Bilder fuer die Figma-Community-Seite. ?s=1 bis ?s=9 waehlt das Bild, aufgenommen mit Headless Chrome in 1920x960.
+<!-- Bilder fuer die Figma-Community-Seite. ?s=1 bis ?s=10 waehlt das Bild, aufgenommen mit Headless Chrome in 1920x960.
      Das Plugin-Fenster ist die echte Oberflaeche mit der Beispieldatei aus plugin/demo.js; die Schritte unten stellen den Zustand ein. -->
 <style>
 @font-face { font-family: "Instrument Serif"; src: url("../assets/fonts/InstrumentSerif-Regular.ttf") format("truetype"); }
@@ -54,15 +54,16 @@ body.no-plugin .alt { display: grid; gap: 18px; justify-items: start; width: 560
 <div class="alt" id="alt"></div>
 <script>
 var S = {
-  1: { eyebrow: "Figma plugin · free and open source", title: "Your typeface<br>stays on your machine", lede: "Check, swap and turn the fonts in a Figma file into styles, with the fonts on your computer. Nothing is uploaded.", steps: ["target"] },
+  1: { eyebrow: "Figma plugin · free and open source", title: "Your local fonts,<br>in your MCP workflow", lede: "Your assistant sets text in the fonts on your computer, through Figma's MCP server. Check, swap and style fonts across a whole file. Nothing is uploaded.", steps: ["target"] },
   2: { step: "01", title: "Every font,<br>at a glance", lede: "Local Type Kit lists every font in text and styles. Fonts that are not installed on this machine are marked.", steps: ["open"] },
   3: { step: "02", title: "Swap a family<br>everywhere", lede: "Pick a new family. Weights are matched by name, and the preview shows what will change.", steps: ["target", "preview"] },
   4: { step: "03", title: "Choose<br>the scope", lede: "Selection, this page or the whole file. Local text styles change only with the whole file.", steps: ["target", "page"] },
   5: { step: "04", title: "One run,<br>one undo", lede: "Components, instances, styles and mixed text runs change in one go. A single undo takes it all back.", steps: ["target", "apply"] },
   6: { step: "05", title: "Text styles<br>from variables", lede: "Your typography variables become text styles. Size, line height and family stay bound to the variables.", steps: ["styles"] },
   7: { step: "06", title: "Loose text,<br>styled", lede: "Text without a style gets the one local style that matches it exactly. If several fit, it stays as it is.", steps: ["styles", "assign"] },
-  8: { step: "07", title: "MCP ready", lede: "Claude, ChatGPT, Cursor, Gemini or Grok run Local Type Kit in your file through Figma's MCP server.", alt: "apps" },
-  9: { step: "08", title: "Nothing leaves<br>your machine", lede: "No network access, no upload, no account. Free and open source under the MIT license.", alt: "code" }
+  8: { step: "07", title: "Your assistant,<br>your fonts", lede: "Run Start listening once. Your assistant leaves a job in the file, and the plugin does it with the fonts installed on your computer.", alt: "flow" },
+  9: { step: "08", title: "Menu commands,<br>no window", lede: "Apply marked styles, Replace marked fonts, Start and Stop listening: the work runs from the plugin menu.", alt: "menu" },
+  10: { step: "09", title: "Nothing leaves<br>your machine", lede: "No network access, no upload, no account. Free and open source under the MIT license.", alt: "code" }
 };
 var n = +(new URLSearchParams(location.search).get("s") || 1), s = S[n] || S[1];
 document.getElementById("title").innerHTML = s.title;
@@ -75,6 +76,8 @@ var alt = document.getElementById("alt");
 if (s.alt) {
   document.body.classList.add("no-plugin");
   if (s.alt === "code") alt.innerHTML = '<div class="code">// manifest.json\n"networkAccess": {\n  "allowedDomains": [<b>"none"</b>]\n}</div>';
+  if (s.alt === "flow") alt.innerHTML = '<div class="code"><b>Assistant</b>  leaves a job in the file\n<b>Plugin</b>     runs it with your fonts\n<b>Assistant</b>  reads the result</div>';
+  if (s.alt === "menu") alt.innerHTML = '<div class="code">Local Type Kit\n  Open Local Type Kit\n  Apply marked styles\n  Replace marked fonts\n  <b>Start listening</b>\n  Stop listening</div>';
   if (s.alt === "apps") fetch("../index.html").then(function (r) { return r.text(); }).then(function (h) {
     var d = new DOMParser().parseFromString(h, "text/html"), apps = d.querySelector(".ai-apps");
     alt.innerHTML = '<div class="apps">' + apps.innerHTML + "</div>";
